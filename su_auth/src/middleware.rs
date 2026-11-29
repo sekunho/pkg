@@ -1,4 +1,4 @@
-use std::{error::Error, marker::PhantomData, pin::Pin, sync::Arc};
+use std::{marker::PhantomData, pin::Pin, sync::Arc};
 
 use axum_core::{
     extract::Request,
@@ -75,7 +75,7 @@ where
         backend: &Backend,
         token: Option<SessionToken>,
         lifetime: std::time::Duration,
-    ) -> Result<Option<SessionData<Backend>>, Box<dyn Error + Send + Sync>> {
+    ) -> Result<Option<SessionData<Backend>>, <Backend as AuthnBackend>::ValidateSessionError> {
         let Some(token) = token else { return Ok(None) };
         let hash = token.clone().into();
         let Some(session) = backend.validate_session(hash).await? else {

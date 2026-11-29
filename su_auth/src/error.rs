@@ -115,14 +115,14 @@ impl std::error::Error for AuthSessionError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 pub enum LoginError<Backend: AuthnBackend> {
     Authenticate(Backend::AuthenticateError),
     CreateSession(Backend::CreateSessionError),
     AlreadyLoggedIn,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 pub enum LogoutError<Backend: AuthnBackend> {
     DeleteSession(Backend::DeleteSessionError),
     NoActiveSession,

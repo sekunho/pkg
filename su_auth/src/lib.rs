@@ -44,17 +44,21 @@ pub trait AuthnBackend: Debug + Clone + Send + Sync {
     #[cfg(feature = "verification-code")]
     type Verification: crate::verification::AuthVerification<Self>;
 
-    type AuthenticateError: Error + Clone + Send + Sync + 'static;
+    type AuthenticateError: Error + Send + 'static;
 
-    type CreateSessionError: Error + Send + Sync + 'static;
-    type UpdateSessionError: Error + Send + Sync + 'static;
-    type DeleteSessionError: Error + Send + Sync + 'static;
-    type ValidateSessionError: Error + Send + Sync + 'static;
+    type CreateSessionError: Error + Send + 'static;
+    type UpdateSessionError: Error + Send + 'static;
+    type DeleteSessionError: Error + Send + 'static;
+    type ValidateSessionError: Error + Send + 'static;
 
-    type CheckVerificationCodeError: Error + Send + Sync + 'static;
-    type GenerateVerificationCodeError: Error + Send + Sync + 'static;
-    type UpdateVerificationCodeError: Error + Send + Sync + 'static;
-    type DeleteVerificationCodeError: Error + Send + Sync + 'static;
+    #[cfg(feature = "verification-code")]
+    type CheckVerificationCodeError: Error + Send + 'static;
+    #[cfg(feature = "verification-code")]
+    type GenerateVerificationCodeError: Error + Send + 'static;
+    #[cfg(feature = "verification-code")]
+    type UpdateVerificationCodeError: Error + Send + 'static;
+    #[cfg(feature = "verification-code")]
+    type DeleteVerificationCodeError: Error + Send + 'static;
 
     fn authenticate(
         &self,

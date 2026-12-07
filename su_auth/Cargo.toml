@@ -29,7 +29,7 @@ time = { version = "0.3", default-features = false, optional = true }
 tracing = { version = "0.1", default-features = false, features = []}
 
 # DB
-rusqlite = { version = "0.40", default-features = false, features = [], optional = true }
+rusqlite = { version = "0.43", default-features = false, features = [], optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.53", default-features = false, features = ["rt", "macros", "time"] }
